@@ -1,4 +1,4 @@
-import type { User } from "@supabase/supabase-js";
+import type { User, SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Import the User type from the Supabase library and extend the Express Request interface to include

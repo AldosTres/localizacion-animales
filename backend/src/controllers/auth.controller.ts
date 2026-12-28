@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { createUserRepository } from "#app/repositories/user.repository.js";
+import { createSupabaseUserRepository } from "#app/infrastructure/repositories/supabase-user.repository.js";
 
 export const getMe = async (req: Request, res: Response): Promise<void> => {
   if (!req.user) {
@@ -18,7 +18,7 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     return;
   }
 
-  const userRepository = createUserRepository(req.supabase);
+  const userRepository = createSupabaseUserRepository(req.supabase);
   const profile = await userRepository.findById(req.user.id);
 
   if (!profile) {

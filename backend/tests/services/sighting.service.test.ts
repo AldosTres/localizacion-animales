@@ -36,9 +36,9 @@ describe("createSighting", () => {
 
     const service = createSightingService(repository);
 
-    const result = await service.createSighting(validSightingData, userId);
+    const result = await service.createSighting(validSightingData);
 
-    expect(repository.create).toHaveBeenCalledWith(validSightingData, userId);
+    expect(repository.create).toHaveBeenCalledWith(validSightingData);
     expect(result).toEqual(createdSighting);
   });
   it("should create a sighting without a description", async () => {
@@ -55,9 +55,9 @@ describe("createSighting", () => {
 
     const service = createSightingService(repository);
 
-    const result = await service.createSighting(sightingData, userId);
+    const result = await service.createSighting(sightingData);
 
-    expect(repository.create).toHaveBeenCalledWith(sightingData, userId);
+    expect(repository.create).toHaveBeenCalledWith(sightingData);
     expect(result).toEqual(sightingWithoutDescription);
   });
 });

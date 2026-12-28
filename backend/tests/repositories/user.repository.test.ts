@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createUserRepository } from "../../src/repositories/user.repository";
+import { createSupabaseUserRepository } from "#app/infrastructure/repositories/supabase-user.repository.js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const userId = "550e8400-e29b-41d4-a716-446655440000";
@@ -19,7 +19,7 @@ const createSupabaseMock = (response: {
   } as unknown as SupabaseClient;
 };
 
-describe("User Repository", () => {
+describe("Supabase User Repository", () => {
   it("should return a user profile when the user exists", async () => {
     const userFromDatabase = {
       id: userId,
@@ -39,26 +39,33 @@ describe("User Repository", () => {
       data: userFromDatabase,
       error: null,
     });
-    const userRepository = createUserRepository(supabaseMock);
+
+    const userRepository = createSupabaseUserRepository(supabaseMock);
     const result = await userRepository.findById(userId);
 
     expect(result).toEqual(expectedUser);
   });
+
   it("should return null when the user does not exist", async () => {
     const supabaseMock = createSupabaseMock({
       data: null,
       error: null,
     });
-    const userRepository = createUserRepository(supabaseMock);
+
+    const userRepository = createSupabaseUserRepository(supabaseMock);
     const result = await userRepository.findById(userId);
+
     expect(result).toBeNull();
   });
-  it("Should return message when an error occurs", async () => {
+
+  it("should throw an error when the database query fails", async () => {
     const supabaseMock = createSupabaseMock({
       data: null,
       error: { message: "Database error" },
     });
-    const userRepository = createUserRepository(supabaseMock);
+
+    const userRepository = createSupabaseUserRepository(supabaseMock);
+
     await expect(userRepository.findById(userId)).rejects.toThrow(
       "Error fetching user by ID: Database error",
     );

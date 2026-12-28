@@ -3,8 +3,8 @@ import type { SightingRepository } from "#app/repositories/sighting.repository.j
 
 export const createSightingService = (repository: SightingRepository) => {
   return {
-    createSighting: async (data: CreateSightingInput, userId: string) => {
-      return repository.create(data, userId);
+    createSighting: async (data: CreateSightingInput) => {
+      return repository.create(data);
     },
   };
 };
